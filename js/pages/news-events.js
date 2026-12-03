@@ -396,7 +396,7 @@
 
     var ARTICLES_METADATA = {
 "article-bsmls-proposal-defense-dec1-2026": {
-  "breadcrumb": "News &amp; Events &gt; Research &amp; Colloquiums &gt; BS Nursing Proposal Defense · November 16, 2026",
+  "breadcrumb": "News &amp; Events &gt; Research &amp; Colloquiums &gt; BSMLS Proposal Defense · December 1, 2026",
   "badge": "OFFICIAL ARTICLE",
   "topic": "Research &amp; Colloquiums · MCNP–ISAP",
   "date": "December 1, 2026",
