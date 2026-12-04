@@ -428,6 +428,44 @@
           }
         ]
       },
+      "article-cvhrdc-mou-signing-dec4-2026": {
+        "breadcrumb": "News &amp; Events &gt; Institutional Engagement &gt; CVHRDC MOU Signing · December 4, 2026",
+        "badge": "OFFICIAL ARTICLE",
+        "topic": "Institutional Engagement · MCNP–ISAP",
+        "date": "December 4, 2026",
+        "readTime": "4 min read",
+        "title": "MCNP Research Director Represents Office of the President at CVHRDC Memorandum of Understanding Signing",
+        "bodyId": "body-article-cvhrdc-mou-signing-dec4-2026",
+        "sdgs": [
+          {
+            "goal": "17",
+            "title": "SDG 17 – Partnerships for the Goals (Primary)",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-17.webp"
+          },
+          {
+            "goal": "3",
+            "title": "SDG 3 – Good Health and Well-Being (Supporting)",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-03.webp"
+          }
+        ],
+        "agendas": [
+          {
+            "pillar": "inspire",
+            "title": "INSPIRE – Culture, Capability, and Engagement",
+            "icon": "assets/agenda/agenda-1-inspire.webp"
+          },
+          {
+            "pillar": "operationalize",
+            "title": "OPERATIONALIZE – Knowledge Utilization, Innovation, and Improvement",
+            "icon": "assets/agenda/agenda-4-operationalize.webp"
+          },
+          {
+            "pillar": "value",
+            "title": "VALUE – Health, Safety, and Well-Being",
+            "icon": "assets/agenda/agenda-5-value.webp"
+          }
+        ]
+      },
 "article-bsmls-proposal-defense-dec1-2026": {
   "breadcrumb": "News &amp; Events &gt; Research &amp; Colloquiums &gt; BSMLS Proposal Defense · December 1, 2026",
   "badge": "OFFICIAL ARTICLE",

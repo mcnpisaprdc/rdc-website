@@ -6,6 +6,12 @@ window.RDC_SOCIAL = {
     "image": "https://mcnpisaprdc.org/assets/social/article-cvhrdc-plaque-of-appreciation-dec4-2026.jpg",
     "url": "https://mcnpisaprdc.org/share/article-cvhrdc-plaque-of-appreciation-dec4-2026.html"
   },
+  "article-cvhrdc-mou-signing-dec4-2026": {
+    "title": "MCNP Research Director Represents Office of the President at CVHRDC Memorandum of Understanding Signing",
+    "description": "Dr. Ryan C. Fontanilla represented the MCNP Office of the President at the CVHRDC year-end review and ceremonial MOU signing in Tuguegarao City.",
+    "image": "https://mcnpisaprdc.org/assets/social/article-cvhrdc-mou-signing-dec4-2026.jpg",
+    "url": "https://mcnpisaprdc.org/share/article-cvhrdc-mou-signing-dec4-2026.html"
+  },
   "article-bsmls-proposal-defense-dec1-2026": {
     "title": "MCNP BS Medical Laboratory Science Students Strengthen Research Competencies Through Proposal Defense",
     "description": "MCNP Medical Laboratory Science students presented their proposed studies on December 1, 2026, and received feedback on their research objectives, methodologies, and feasibility.",

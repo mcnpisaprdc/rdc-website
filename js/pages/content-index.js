@@ -17,6 +17,22 @@ window.RDC_CONTENT = [
     "imageFit": "contain"
   },
   {
+    "id": "article-cvhrdc-mou-signing-dec4-2026",
+    "t": "MCNP Research Director Represents Office of the President at CVHRDC Memorandum of Understanding Signing",
+    "r": "December 4, 2026",
+    "d": "—",
+    "m": "December 4, 2026",
+    "topic": "Institutional Engagement",
+    "g": [
+      3,
+      17
+    ],
+    "url": "news-events.html#article-cvhrdc-mou-signing-dec4-2026",
+    "image": "upload/cvhrdc-mou-signing-dec4-2026/documentation-03.webp",
+    "imageAlt": "Consortium representatives signing documents at the CVHRDC ceremony",
+    "imageFit": "contain"
+  },
+  {
     "id": "article-bsmls-proposal-defense-dec1-2026",
     "t": "MCNP BS Medical Laboratory Science Students Strengthen Research Competencies Through Proposal Defense",
     "r": "December 1, 2026",
