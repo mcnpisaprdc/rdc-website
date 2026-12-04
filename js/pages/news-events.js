@@ -401,7 +401,7 @@
         "topic": "Awards and Recognition · MCNP–ISAP",
         "date": "December 4, 2026",
         "readTime": "4 min read",
-        "title": "MCNP Earns CVHRDC Plaque of Appreciation for Contributions to Regional Health Research",
+        "title": "MCNP Earns Multiple Recognitions for Advancing Regional Health Research Collaboration",
         "bodyId": "body-article-cvhrdc-plaque-of-appreciation-dec4-2026",
         "sdgs": [
           {

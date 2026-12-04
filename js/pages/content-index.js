@@ -2,7 +2,7 @@
 window.RDC_CONTENT = [
   {
     "id": "article-cvhrdc-plaque-of-appreciation-dec4-2026",
-    "t": "MCNP Earns CVHRDC Plaque of Appreciation for Contributions to Regional Health Research",
+    "t": "MCNP Earns Multiple Recognitions for Advancing Regional Health Research Collaboration",
     "r": "December 4, 2026",
     "d": "—",
     "m": "December 4, 2026",
