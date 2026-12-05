@@ -2475,9 +2475,124 @@ window.searchCalendar = function(query) {
 };
 
 // --- Interactive Monthly Date Calendar & Event Inspector ---
-window.trainingCalendarEvents = [];
+window.trainingCalendarEvents = [
+  {
+    id: 132,
+    dates: ['2026-12-02', '2026-12-03'],
+    displayDate: 'December 2–3, 2026',
+    pillText: 'Institutional Unified',
+    pillClass: 'cal-pill-unified',
+    shortTag: 'Pre-OPS Seminar',
+    title: 'Pre-OPS Seminar',
+    desc: 'Pre-OPS Seminar listed on the December schedule board. Time and venue to be confirmed.',
+    category: 'mcnp isap'
+  },
+  {
+    id: 133,
+    dates: ['2026-12-04'],
+    displayDate: 'December 4, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSMLS Proposal',
+    title: 'BSMLS Proposal Defense',
+    desc: 'Proposal defense for BS Medical Laboratory Science. Time and venue to be confirmed.',
+    category: 'mcnp'
+  },
+  {
+    id: 135,
+    dates: ['2026-12-07'],
+    displayDate: 'December 7, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSMLS Proposal',
+    title: 'BSMLS Proposal Defense',
+    desc: 'Proposal defense for BS Medical Laboratory Science. Time and venue to be confirmed.',
+    category: 'mcnp'
+  },
+  {
+    id: 136,
+    dates: ['2026-12-08'],
+    displayDate: 'December 8, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSN 3K Proposal',
+    title: 'BSN 3K Proposal Defense',
+    desc: 'Proposal defense for BS Nursing section 3K. Time and venue to be confirmed.',
+    category: 'mcnp'
+  },
+  {
+    id: 137,
+    dates: ['2026-12-09'],
+    displayDate: 'December 9, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSMLS Proposal',
+    title: 'BSMLS Proposal Defense',
+    desc: 'Proposal defense for BS Medical Laboratory Science. Time and venue to be confirmed.',
+    category: 'mcnp'
+  },
+  {
+    id: 138,
+    dates: ['2026-12-14', '2026-12-15'],
+    displayDate: 'December 14–15, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSN 3L Proposal',
+    title: 'BSN 3L Proposal Defense',
+    desc: 'Proposal defense for BS Nursing section 3L. Time and venue to be confirmed.',
+    category: 'mcnp'
+  },
+  {
+    id: 139,
+    dates: ['2026-12-15'],
+    displayDate: 'December 15, 2026',
+    pillText: 'Institutional Unified',
+    pillClass: 'cal-pill-unified',
+    shortTag: 'Action Plans',
+    title: 'Presentation of Action Plans',
+    desc: 'Presentation of Action Plans listed on the December schedule board. Time and venue to be confirmed.',
+    category: 'mcnp isap'
+  },
+  {
+    id: 140,
+    dates: ['2026-12-16'],
+    displayDate: 'December 16, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSN 3J Proposal',
+    title: 'BSN 3J Proposal Defense',
+    desc: 'Proposal defense for BS Nursing section 3J. Time and venue to be confirmed.',
+    category: 'mcnp'
+  }
+];
 
 window.pastCalendarEvents = [
+  {
+    id: 131,
+    dates: ['2026-12-01'],
+    displayDate: 'December 1, 2026',
+    pillText: 'MCNP Health Sciences',
+    pillClass: 'cal-pill-mcnp',
+    shortTag: 'BSMLS Proposal',
+    title: 'BSMLS Proposal Defense',
+    desc: 'BS Medical Laboratory Science students presented their proposed studies and received feedback on their research objectives, methods, and feasibility.',
+    category: 'mcnp',
+    isPastEvent: true,
+    cardId: 'article-bsmls-proposal-defense-dec1-2026'
+  },
+  {
+    id: 134,
+    dates: ['2026-12-04'],
+    displayDate: 'December 4, 2026',
+    pillText: 'Institutional Unified',
+    pillClass: 'cal-pill-unified',
+    shortTag: 'CVHRDC Review',
+    title: 'DOST-CVHRDC Year-End Performance Review',
+    desc: 'Year-End Performance Review and Awarding Ceremony at NGN Gran Hotel, Tuguegarao City.',
+    category: 'mcnp isap',
+    isPastEvent: true,
+    cardId: 'article-cvhrdc-mou-signing-dec4-2026'
+  },
 {
   "id": 130,
   "dates": [
@@ -3476,8 +3591,8 @@ window.getAllCalendarEvents = function() {
 
 window.interactiveCalState = {
   year: 2026,
-  month: 10, // 0-indexed: 10 = November
-  selectedDate: '2026-11-03'
+  month: 11,
+  selectedDate: '2026-12-01'
 };
 
 const CAL_MONTH_NAMES = [
@@ -3634,11 +3749,11 @@ window.selectCalendarDate = function(dateStr, directMatchingEvents) {
     } else {
       actionsHTML = `
         <div class="inspector-actions">
-          <button type="button" class="btn btn-sm btn-primary" onclick="window.scrollToTableEvent(${event.id})" style="font-size: 0.82rem; padding: 0.45rem 1rem;">
+          ${document.querySelector(`.calendar-row[data-event-id="${event.id}"]`) ? `<button type="button" class="btn btn-sm btn-primary" onclick="window.scrollToTableEvent(${event.id})" style="font-size: 0.82rem; padding: 0.45rem 1rem;">
              Highlight in Schedule Table
-          </button>
+          </button>` : ''}
           <a href="contact.html?inquiry=training" class="btn btn-sm btn-outline" style="font-size: 0.82rem; padding: 0.45rem 1rem;">
-             Inquire About Workshop
+             Inquire About Event
           </a>
         </div>
       `;
@@ -3666,7 +3781,7 @@ window.selectCalendarDate = function(dateStr, directMatchingEvents) {
       itemsHTML += `
         <div class="inspector-multi-event-item">
           <div style="display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap;">
-            ${ev.isPastEvent ? '<span class="cal-pill cal-pill-past">Completed Event</span>' : '<span class="cal-pill cal-pill-mcnp">Scheduled Workshop</span>'}
+            ${ev.isPastEvent ? '<span class="cal-pill cal-pill-past">Completed Event</span>' : '<span class="cal-pill cal-pill-mcnp">Scheduled Event</span>'}
             <span class="cal-pill ${ev.pillClass || 'cal-pill-past'}">${ev.pillText}</span>
           </div>
           ${ev.img ? `<img src="${ev.img}" class="inspector-event-thumb" alt="${ev.title}" style="height: 100px;" loading="lazy">` : ''}
@@ -3680,11 +3795,11 @@ window.selectCalendarDate = function(dateStr, directMatchingEvents) {
               <button type="button" class="btn btn-sm btn-outline" onclick="window.scrollToArticleCard('${ev.cardId}')" style="font-size: 0.78rem; padding: 0.35rem 0.85rem;">
                  View in Grid
               </button>
-            ` : `
+            ` : document.querySelector(`.calendar-row[data-event-id="${ev.id}"]`) ? `
               <button type="button" class="btn btn-sm btn-primary" onclick="window.scrollToTableEvent(${ev.id})" style="font-size: 0.78rem; padding: 0.35rem 0.85rem;">
                  Highlight in Table
               </button>
-            `}
+            ` : ''}
           </div>
         </div>
       `;
@@ -3832,10 +3947,9 @@ window.selectFirstEventOrDayInMonth = function(year, month) {
 function initInteractiveCalendar() {
   const calGrid = document.getElementById('calDaysGrid');
   if (calGrid) {
-    // Render default month (November 2026)
-    window.renderInteractiveCalendar(2026, 10);
-    // Select default date (November 03, 2026)
-    window.selectCalendarDate('2026-11-03');
+    const { year, month, selectedDate } = window.interactiveCalState;
+    window.renderInteractiveCalendar(year, month);
+    window.selectCalendarDate(selectedDate);
 
     // Prev / Next button listeners
     const prevBtn = document.getElementById('calPrevMonthBtn');
