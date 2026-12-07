@@ -557,6 +557,59 @@ img {
   padding-left: 1.4rem;
 }
 
+.nav-item-rdc .dropdown-link {
+  white-space: normal;
+}
+
+.rdc-wing-menu {
+  border-top: 1px solid var(--border-color);
+}
+
+.rdc-wing-menu > summary {
+  cursor: pointer;
+}
+
+.rdc-wing-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rdc-wing-menu > summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.rdc-wing-menu[open] > summary::after {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+@media (min-width: 1151px) {
+  .rdc-wing-menu {
+    position: relative;
+  }
+
+  .rdc-wing-menu > summary::after,
+  .rdc-wing-menu[open] > summary::after {
+    transform: rotate(-45deg);
+  }
+
+  .rdc-wing-links {
+    position: absolute;
+    top: 0;
+    left: calc(100% - 1px);
+    min-width: 13.5rem;
+    padding: 0.5rem 0;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+  }
+}
+
 .dropdown-badge {
   font-size: 0.68rem;
   padding: 0.15rem 0.45rem;
@@ -3449,10 +3502,24 @@ body.nav-open::after {
   box-shadow: var(--card-shadow);
 }
 
+.rdc-wing-page > .rdc-wing-section:not(:target),
+.rdc-wing-page:has(> .rdc-wing-section:target) > .rdc-wing-overview {
+  display: none;
+}
+
+.rdc-wing-section {
+  scroll-margin-top: 100px;
+}
+
+.rdc-wing-overview-link {
+  margin-bottom: 1.25rem;
+}
+
 .rdc-sop-header {
   margin-bottom: 1.75rem;
 }
 
+.rdc-sop-header h1,
 .rdc-sop-header h2 {
   margin-bottom: 0.5rem;
 }
@@ -5473,6 +5540,10 @@ textarea.form-control {
 
   .dropdown-link:last-child {
     border-bottom: none;
+  }
+
+  .rdc-wing-links > .dropdown-link {
+    padding-inline-start: 1.9rem;
   }
   
   .nav-item.dropdown > .nav-link::after {

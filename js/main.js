@@ -312,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (link) {
       link.setAttribute('aria-haspopup', 'true');
       link.setAttribute('aria-expanded', 'false');
-      if (item.classList.contains('nav-item-news')) {
+      if (item.matches('.nav-item-news, .nav-item-rdc')) {
         const updateExpanded = () => {
           if (!isTouchInput()) {
             link.setAttribute('aria-expanded', String(item.matches(':hover') || item.contains(document.activeElement)));

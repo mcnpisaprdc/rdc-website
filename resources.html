@@ -35,7 +35,7 @@
   <meta name="twitter:title" content="Research Resources &amp; Documentation Archive | MCNP &amp; ISAP RDC">
   <meta name="twitter:description" content="Filter research documentation per course and click any title to view photo galleries, video documentaries, and institutional forms for MCNP and ISAP.">
   <meta name="twitter:image" content="https://mcnpisaprdc.org/assets/rdc-logo.png">
-  <link rel="stylesheet" href="css/style.min.css?v=9d69dad5">
+  <link rel="stylesheet" href="css/style.min.css?v=15174525">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap">
@@ -109,7 +109,7 @@
             </li>
 
             <!-- Dropdown: ABOUT RDC -->
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown nav-item-rdc">
               <a href="about-rdc.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
                 ABOUT RDC
               </a>
@@ -118,14 +118,32 @@
                   <span>About RDC (Unified Overview)</span>
                   <span class="dropdown-badge badge-admin">ALL</span>
                 </a>
-                <a href="about-rdc-mcnp.html" class="dropdown-link">
-                  <span>MCNP Health Research Wing</span>
-                  <span class="dropdown-badge badge-mcnp">MCNP</span>
-                </a>
-                <a href="about-rdc-isap.html" class="dropdown-link">
-                  <span>ISAP Multidisciplinary Wing</span>
-                  <span class="dropdown-badge badge-isap">ISAP</span>
-                </a>
+                <details class="rdc-wing-menu" name="rdc-wing-menu">
+                  <summary class="dropdown-link">
+                    <span class="dropdown-logo-row">
+                      <img src="assets/Mcnp_Logo.webp" class="dropdown-logo-icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+                      <span>MCNP Health Research Wing</span>
+                    </span>
+                  </summary>
+                  <div class="rdc-wing-links">
+                    <a href="about-rdc-mcnp.html" class="dropdown-link">MCNP Overview</a>
+                    <a href="about-rdc-mcnp.html#org-structure" class="dropdown-link">Organizational Structure</a>
+                    <a href="about-rdc-mcnp.html#rdc-sop" class="dropdown-link">Research Process Guide</a>
+                  </div>
+                </details>
+                <details class="rdc-wing-menu" name="rdc-wing-menu">
+                  <summary class="dropdown-link">
+                    <span class="dropdown-logo-row">
+                      <img src="assets/ISAP_LOGO_NO_BG (1).webp" class="dropdown-logo-icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+                      <span>ISAP Multidisciplinary Wing</span>
+                    </span>
+                  </summary>
+                  <div class="rdc-wing-links">
+                    <a href="about-rdc-isap.html" class="dropdown-link">ISAP Overview</a>
+                    <a href="about-rdc-isap.html#org-structure" class="dropdown-link">Organizational Structure</a>
+                    <a href="about-rdc-isap.html#rdc-sop" class="dropdown-link">Research Process Guide</a>
+                  </div>
+                </details>
               </div>
             </li>
 
@@ -535,7 +553,7 @@
     </div>
   </footer>
 
-  <script src="js/main.min.js?v=ada033e8" defer></script>
+  <script src="js/main.min.js?v=3a1b41b9" defer></script>
   
   <script src="js/pages/resources.min.js?v=a1925a67"></script>
 

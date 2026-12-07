@@ -38,9 +38,9 @@
   <meta name="twitter:description" content="ISAP RDC promotes research across criminological sciences, social work, business management, teacher education, and community extension in Northern Philippines.">
   <meta name="twitter:image" content="https://mcnpisaprdc.org/assets/rdc-logo.png">
 
-  <link rel="stylesheet" href="css/style.min.css?v=9d69dad5">
+  <link rel="stylesheet" href="css/style.min.css?v=15174525">
 
-  <link rel="stylesheet" href="css/pages/about-rdc-isap.min.css?v=608f424a">
+  <link rel="stylesheet" href="css/pages/about-rdc-isap.min.css?v=cfa75679">
   <meta property="og:image:alt" content="ISAP Research &amp; Development Center | Multidisciplinary Sciences">
   <meta name="twitter:image:alt" content="ISAP Research &amp; Development Center | Multidisciplinary Sciences">
 </head>
@@ -108,7 +108,7 @@
             </li>
 
             <!-- Dropdown: ABOUT RDC -->
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown nav-item-rdc">
               <a href="about-rdc.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
                 ABOUT RDC
               </a>
@@ -117,14 +117,32 @@
                   <span>About RDC (Unified Overview)</span>
                   <span class="dropdown-badge badge-admin">ALL</span>
                 </a>
-                <a href="about-rdc-mcnp.html" class="dropdown-link">
-                  <span>MCNP Health Research Wing</span>
-                  <span class="dropdown-badge badge-mcnp">MCNP</span>
-                </a>
-                <a href="about-rdc-isap.html" class="dropdown-link">
-                  <span>ISAP Multidisciplinary Wing</span>
-                  <span class="dropdown-badge badge-isap">ISAP</span>
-                </a>
+                <details class="rdc-wing-menu" name="rdc-wing-menu">
+                  <summary class="dropdown-link">
+                    <span class="dropdown-logo-row">
+                      <img src="assets/Mcnp_Logo.webp" class="dropdown-logo-icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+                      <span>MCNP Health Research Wing</span>
+                    </span>
+                  </summary>
+                  <div class="rdc-wing-links">
+                    <a href="about-rdc-mcnp.html" class="dropdown-link">MCNP Overview</a>
+                    <a href="about-rdc-mcnp.html#org-structure" class="dropdown-link">Organizational Structure</a>
+                    <a href="about-rdc-mcnp.html#rdc-sop" class="dropdown-link">Research Process Guide</a>
+                  </div>
+                </details>
+                <details class="rdc-wing-menu" name="rdc-wing-menu">
+                  <summary class="dropdown-link">
+                    <span class="dropdown-logo-row">
+                      <img src="assets/ISAP_LOGO_NO_BG (1).webp" class="dropdown-logo-icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+                      <span>ISAP Multidisciplinary Wing</span>
+                    </span>
+                  </summary>
+                  <div class="rdc-wing-links">
+                    <a href="about-rdc-isap.html" class="dropdown-link">ISAP Overview</a>
+                    <a href="about-rdc-isap.html#org-structure" class="dropdown-link">Organizational Structure</a>
+                    <a href="about-rdc-isap.html#rdc-sop" class="dropdown-link">Research Process Guide</a>
+                  </div>
+                </details>
               </div>
             </li>
 
@@ -251,8 +269,9 @@
   </header>
   <!-- END:SITE-HEADER -->
 
+  <main id="main-content" class="rdc-wing-page">
   <!-- Page Hero -->
-  <section class="page-hero">
+  <section class="page-hero rdc-wing-overview">
     <div class="container">
       <div class="breadcrumbs">
         <a href="index.html">Home</a> &gt; <a href="about-rdc.html">About RDC</a> &gt; <span>ISAP Multidisciplinary Wing</span>
@@ -263,7 +282,7 @@
   </section>
 
   <!-- Main Content -->
-  <main id="main-content" class="section">
+  <section class="section rdc-wing-overview">
     <div class="container">
       <div class="about-layout-grid">
         <div>
@@ -314,6 +333,7 @@
 
           <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="#org-structure" class="btn btn-gold" style="box-shadow: 0 4px 12px rgba(212,175,55,0.25);"> View ISAP Org Structure </a>
+            <a href="#rdc-sop" class="btn btn-isap">Research Process Guide</a>
             <a href="journal-isap.html" class="btn btn-isap">Explore ISAP Multidisciplinary Journal </a>
             <a href="contact.html" class="btn btn-outline-white" style="color: var(--isap-blue); border-color: var(--isap-blue);">Inquire for Collaborative Research</a>
           </div>
@@ -332,16 +352,17 @@
         </div>
       </div>
     </div>
-  </main>
+  </section>
 
   <!-- ==========================================================================
        SECTION: ISAP RESEARCH & DEVELOPMENT CENTER ORGANIZATIONAL STRUCTURE
        ========================================================================== -->
-  <section id="org-structure" class="section" style="background: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 4rem 0;">
+  <section id="org-structure" class="section rdc-wing-section" tabindex="-1" style="background: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 4rem 0;">
     <div class="container">
+      <a href="about-rdc-isap.html" class="btn btn-sm btn-isap rdc-wing-overview-link">Back to ISAP Overview</a>
       <div class="section-title-wrap" style="text-align: center; max-width: 860px; margin: 0 auto 2.5rem;">
         <span class="section-tag" style="background: rgba(122, 31, 45, 0.1); color: var(--isap-blue); font-weight: 800;">ISAP Governance &amp; Research Administration</span>
-        <h2 class="section-title" style="font-size: 2.25rem; margin-top: 0.5rem;">ISAP Organizational Structure</h2>
+        <h1 class="section-title" style="font-size: 2.25rem; margin-top: 0.5rem;">ISAP Organizational Structure</h1>
         <p class="section-desc" style="color: #475569; font-size: 1.02rem;">
           The official organizational structure of the International School of Asia and the Pacific (ISAP) Research and Development Center — connecting institutional executive governance, multidisciplinary research coordination, biostatistics services, collegiate deans, program coordinators, and departmental research focal persons.
         </p>
@@ -707,12 +728,13 @@
     }
   </script>
 
-  <section class="section">
+  <section id="rdc-sop" class="section rdc-wing-section" tabindex="-1">
     <div class="container">
-      <div class="rdc-sop isap-sop" id="rdc-sop" style="scroll-margin-top: 100px;">
+      <a href="about-rdc-isap.html" class="btn btn-sm btn-isap rdc-wing-overview-link">Back to ISAP Overview</a>
+      <div class="rdc-sop isap-sop">
         <div class="rdc-sop-header">
-          <span class="section-tag" style="color: var(--isap-blue); background: rgba(11, 60, 93, 0.1);">Research Process Guide</span>
-          <h2>RDC Standard Operating Procedures</h2>
+          <span class="section-tag" style="color: var(--isap-blue); background: rgba(11, 60, 93, 0.1);">RDC Standard Operating Procedures</span>
+          <h1>ISAP Research Process Guide</h1>
           <p>Follow the research process from proposal to publication. Open any required form to access the ISAP registered-forms folder.</p>
         </div>
         <div class="rdc-sop-phases">
@@ -1514,6 +1536,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
@@ -1560,6 +1584,6 @@
     </div>
   </footer>
 
-  <script src="js/main.min.js?v=ada033e8" defer></script>
+  <script src="js/main.min.js?v=3a1b41b9" defer></script>
 </body>
 </html>

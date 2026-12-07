@@ -35,7 +35,7 @@
 
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.min.css?v=9d69dad5">
+  <link rel="stylesheet" href="css/style.min.css?v=15174525">
 
   <link rel="stylesheet" href="css/pages/calendar.min.css?v=6db8b4c5">
   <meta property="og:image:alt" content="Research Schedule Calendar (2026–2027) | MCNP &amp; ISAP RDC">
@@ -105,7 +105,7 @@
             </li>
 
             <!-- Dropdown: ABOUT RDC -->
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown nav-item-rdc">
               <a href="about-rdc.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
                 ABOUT RDC
               </a>
@@ -114,14 +114,32 @@
                   <span>About RDC (Unified Overview)</span>
                   <span class="dropdown-badge badge-admin">ALL</span>
                 </a>
-                <a href="about-rdc-mcnp.html" class="dropdown-link">
-                  <span>MCNP Health Research Wing</span>
-                  <span class="dropdown-badge badge-mcnp">MCNP</span>
-                </a>
-                <a href="about-rdc-isap.html" class="dropdown-link">
-                  <span>ISAP Multidisciplinary Wing</span>
-                  <span class="dropdown-badge badge-isap">ISAP</span>
-                </a>
+                <details class="rdc-wing-menu" name="rdc-wing-menu">
+                  <summary class="dropdown-link">
+                    <span class="dropdown-logo-row">
+                      <img src="assets/Mcnp_Logo.webp" class="dropdown-logo-icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+                      <span>MCNP Health Research Wing</span>
+                    </span>
+                  </summary>
+                  <div class="rdc-wing-links">
+                    <a href="about-rdc-mcnp.html" class="dropdown-link">MCNP Overview</a>
+                    <a href="about-rdc-mcnp.html#org-structure" class="dropdown-link">Organizational Structure</a>
+                    <a href="about-rdc-mcnp.html#rdc-sop" class="dropdown-link">Research Process Guide</a>
+                  </div>
+                </details>
+                <details class="rdc-wing-menu" name="rdc-wing-menu">
+                  <summary class="dropdown-link">
+                    <span class="dropdown-logo-row">
+                      <img src="assets/ISAP_LOGO_NO_BG (1).webp" class="dropdown-logo-icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+                      <span>ISAP Multidisciplinary Wing</span>
+                    </span>
+                  </summary>
+                  <div class="rdc-wing-links">
+                    <a href="about-rdc-isap.html" class="dropdown-link">ISAP Overview</a>
+                    <a href="about-rdc-isap.html#org-structure" class="dropdown-link">Organizational Structure</a>
+                    <a href="about-rdc-isap.html#rdc-sop" class="dropdown-link">Research Process Guide</a>
+                  </div>
+                </details>
               </div>
             </li>
 
@@ -1117,7 +1135,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.min.js?v=9ebdc935" defer></script>
+  <script src="js/main.min.js?v=3a1b41b9" defer></script>
   <script src="js/calendar-counts.js" defer></script>
   <script>
     // Link handler for clicking articles/news from inspector on this standalone landing page
