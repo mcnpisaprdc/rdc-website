@@ -395,6 +395,49 @@
     var currentActiveArticleId = 'article-rdc-digital-platform';
 
     var ARTICLES_METADATA = {
+      "article-pacucoa-habi-research-dec7-2026": {
+        "breadcrumb": "News &amp; Events &gt; Research and Scholarly Publications &gt; PACUCOA HABI Research Journal · December 7, 2026",
+        "badge": "OFFICIAL ARTICLE",
+        "topic": "Research and Scholarly Publications · MCNP–ISAP",
+        "date": "December 7, 2026",
+        "readTime": "3 min read",
+        "title": "FROM LEADERSHIP TO RESEARCH IMPACT: MCNP–ISAP Leaders’ Studies Featured in PACUCOA’s HABI Research Journal",
+        "bodyId": "body-article-pacucoa-habi-research-dec7-2026",
+        "sdgs": [
+          {
+            "goal": "4",
+            "title": "SDG 4 – Quality Education",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-04.webp"
+          },
+          {
+            "goal": "9",
+            "title": "SDG 9 – Industry, Innovation and Infrastructure",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-09.webp"
+          },
+          {
+            "goal": "16",
+            "title": "SDG 16 – Peace, Justice and Strong Institutions",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-16.webp"
+          }
+        ],
+        "agendas": [
+          {
+            "pillar": "nurture",
+            "title": "NURTURE – Ethics, Quality, and Accountability",
+            "icon": "assets/agenda/agenda-2-nurture.webp"
+          },
+          {
+            "pillar": "operationalize",
+            "title": "OPERATIONALIZE – Knowledge Utilization, Innovation, and Improvement",
+            "icon": "assets/agenda/agenda-4-operationalize.webp"
+          },
+          {
+            "pillar": "navigate",
+            "title": "NAVIGATE – Digital Transformation and Infrastructure",
+            "icon": "assets/agenda/agenda-3-navigate.webp"
+          }
+        ]
+      },
       "article-cvhrdc-plaque-of-appreciation-dec4-2026": {
         "breadcrumb": "News &amp; Events &gt; Awards and Recognition &gt; CVHRDC Plaque of Appreciation · December 4, 2026",
         "badge": "OFFICIAL ARTICLE",
