@@ -395,6 +395,44 @@
     var currentActiveArticleId = 'article-rdc-digital-platform';
 
     var ARTICLES_METADATA = {
+      "article-bsmls-proposal-defense-dec7-2026": {
+        "breadcrumb": "News &amp; Events &gt; Research &amp; Colloquiums &gt; BSMLS Proposal Defense · December 7, 2026",
+        "badge": "OFFICIAL ARTICLE",
+        "topic": "Research &amp; Colloquiums · Academic Research · MCNP–ISAP",
+        "date": "December 7, 2026",
+        "readTime": "3 min read",
+        "title": "MCNP BSMLS Students Present Research Proposals, Advancing Scientific Inquiry and Research Development",
+        "bodyId": "body-article-bsmls-proposal-defense-dec7-2026",
+        "sdgs": [
+          {
+            "goal": "4",
+            "title": "SDG 4 – Quality Education (Primary)",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-04.webp"
+          },
+          {
+            "goal": "3",
+            "title": "SDG 3 – Good Health and Well-Being (Supporting)",
+            "icon": "assets/E%20SDG%20Icons%20WEB/E-WEB-Goal-03.webp"
+          }
+        ],
+        "agendas": [
+          {
+            "pillar": "inspire",
+            "title": "INSPIRE – Culture, Capability, and Engagement",
+            "icon": "assets/agenda/agenda-1-inspire.webp"
+          },
+          {
+            "pillar": "nurture",
+            "title": "NURTURE – Ethics, Quality, and Accountability",
+            "icon": "assets/agenda/agenda-2-nurture.webp"
+          },
+          {
+            "pillar": "operationalize",
+            "title": "OPERATIONALIZE – Knowledge Utilization, Innovation, and Improvement",
+            "icon": "assets/agenda/agenda-4-operationalize.webp"
+          }
+        ]
+      },
       "article-pacucoa-habi-research-dec7-2026": {
         "breadcrumb": "News &amp; Events &gt; Research and Scholarly Publications &gt; PACUCOA HABI Research Journal · December 7, 2026",
         "badge": "OFFICIAL ARTICLE",
