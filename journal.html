@@ -496,9 +496,9 @@
 
           <!-- Theses Filter Tabs -->
           <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.25rem;">
-            <button type="button" class="btn btn-sm btn-mcnp" onclick="filterTheses('all', this)">All Student Outputs (6)</button>
-            <button type="button" class="btn btn-sm btn-outline-white" style="color: var(--mcnp-green); border-color: var(--mcnp-green);" onclick="filterTheses('mcnp', this)">MCNP Health Sciences</button>
-            <button type="button" class="btn btn-sm btn-outline-white" style="color: var(--isap-blue); border-color: var(--isap-blue);" onclick="filterTheses('isap', this)">ISAP Multidisciplinary</button>
+            <button type="button" class="btn btn-sm btn-mcnp" data-thesis-filter onclick="filterTheses('all', this)">All Student Outputs (6)</button>
+            <button type="button" class="btn btn-sm btn-outline-white" style="color: var(--mcnp-green); border-color: var(--mcnp-green);" data-thesis-filter onclick="filterTheses('mcnp', this)">MCNP Health Sciences</button>
+            <button type="button" class="btn btn-sm btn-outline-white" style="color: var(--isap-blue); border-color: var(--isap-blue);" data-thesis-filter onclick="filterTheses('isap', this)">ISAP Multidisciplinary</button>
           </div>
         </div>
 
@@ -861,6 +861,7 @@
   <!-- Inline Script for Journal Search, Filtering & Citation Generator -->
   <script src="js/pages/journal.min.js?v=e09d80a6"></script>
 
+  <script src="js/interaction-motion.js?v=d4983767" defer></script>
 </body>
 </html>
 

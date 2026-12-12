@@ -1,0 +1,34 @@
+#calDaysGrid .cal-day-cell {
+  transition-property: transform, box-shadow;
+}
+
+.doc-toggle-arrow,
+.faq-icon-indicator {
+  transition-duration: 180ms;
+}
+
+.doc-item.open .doc-media-body {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #inspectorContent[data-date-changed] > *,
+  .doc-item.open .doc-media-body,
+  .faq-card[open] > .faq-answer-body {
+    animation: interaction-content-in 180ms ease-out;
+  }
+
+  #agendaModal.active #agendaModalTitle {
+    animation: interaction-heading-highlight 550ms ease-out;
+  }
+}
+
+@keyframes interaction-content-in {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes interaction-heading-highlight {
+  from { background-color: rgba(234, 179, 8, 0.24); }
+  to { background-color: transparent; }
+}

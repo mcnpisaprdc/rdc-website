@@ -3690,6 +3690,7 @@ window.renderInteractiveCalendar = function(year, month) {
 };
 
 window.selectCalendarDate = function(dateStr, directMatchingEvents) {
+  const dateChanged = window.interactiveCalState.selectedDate !== dateStr;
   window.interactiveCalState.selectedDate = dateStr;
 
   // Highlight selected cell in grid
@@ -3708,6 +3709,7 @@ window.selectCalendarDate = function(dateStr, directMatchingEvents) {
   const contentWrap = document.getElementById('inspectorContent');
 
   if (!contentWrap) return;
+  contentWrap.toggleAttribute('data-date-changed', dateChanged);
 
   const parts = dateStr.split('-');
   const y = parseInt(parts[0], 10);
