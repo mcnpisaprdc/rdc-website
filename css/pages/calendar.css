@@ -1,4 +1,69 @@
     /* Specific styles for Calendar Landing Page */
+    .calendar-schedule-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .calendar-schedule-summary h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.3rem;
+    }
+
+    .calendar-schedule-summary p {
+      margin: 0;
+    }
+
+    #nextConfirmedEventDetails[hidden] {
+      display: none;
+    }
+
+    #nextConfirmedEventDetails:not([hidden]) {
+      margin-top: 0.75rem;
+    }
+
+    .calendar-last-updated {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .calendar-last-updated strong {
+      display: block;
+      color: #0f172a;
+    }
+
+    .calendar-tentative-marker,
+    .cal-pill-tentative {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .calendar-tentative-marker {
+      display: inline-block;
+      margin-top: 0.125rem;
+      padding: 1px 2px;
+      border-radius: 3px;
+      font-size: 0.56rem;
+      line-height: 1.15;
+    }
+
+    .cal-pill-confirmed {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .cal-pill-archived {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
     .cal-stats-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

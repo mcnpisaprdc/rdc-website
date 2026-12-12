@@ -37,7 +37,7 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.min.css?v=15174525">
 
-  <link rel="stylesheet" href="css/pages/calendar.min.css?v=6db8b4c5">
+  <link rel="stylesheet" href="css/pages/calendar.min.css?v=451afee7">
   <meta property="og:image:alt" content="Research Schedule Calendar (2026–2027) | MCNP &amp; ISAP RDC">
   <meta name="twitter:image:alt" content="Research Schedule Calendar (2026–2027) | MCNP &amp; ISAP RDC">
   <link rel="stylesheet" href="css/pages/interaction-motion.min.css?v=9316053b">
@@ -300,7 +300,7 @@
         <div class="cal-stat-item">
           <div class="cal-stat-number" data-calendar-count="scheduled">—</div>
           <div class="cal-stat-label">Scheduled Milestones &amp; Defenses</div>
-          <div class="cal-stat-sub">November 2026 schedule</div>
+          <div class="cal-stat-sub">Confirmed and tentative dates</div>
         </div>
         <div class="cal-stat-item">
           <div class="cal-stat-number" data-calendar-count="archived">—</div>
@@ -324,6 +324,14 @@
   <!-- Main Content Container -->
   <main id="main-content" class="section" style="padding-top: 3rem;">
     <div class="container">
+      <section id="calendarScheduleSummary" class="calendar-schedule-summary" aria-labelledby="next-confirmed-heading">
+        <div>
+          <h2 id="next-confirmed-heading">Next confirmed event</h2>
+          <p id="nextConfirmedEvent" aria-live="polite">No upcoming confirmed event is listed.</p>
+          <button id="nextConfirmedEventDetails" class="btn btn-sm btn-primary" type="button" hidden>View event details</button>
+        </div>
+        <p class="calendar-last-updated"><strong>Last updated</strong> <time datetime="2026-12-12">December 12, 2026</time></p>
+      </section>
 
       <!-- ==========================================================================
            SECTION 1: INTERACTIVE MONTHLY DATE CALENDAR & EVENT INSPECTOR
@@ -366,14 +374,18 @@
             <span>Sat</span>
           </div>
 
-          <div class="cal-days-grid" id="calDaysGrid">
+          <div class="cal-days-grid" id="calDaysGrid" data-schedule-status>
             <!-- Dynamically populated day cells by main.js -->
           </div>
 
           <div class="cal-legend">
             <div class="cal-legend-item">
               <span class="cal-legend-dot has-event-dot"></span>
-              <span>Upcoming Schedule Roadmap</span>
+              <span>Listed calendar event</span>
+            </div>
+            <div class="cal-legend-item">
+              <span class="calendar-tentative-marker">Tentative</span>
+              <span>Date may change</span>
             </div>
             <div class="cal-legend-item">
               <span class="cal-legend-dot past-event-dot"></span>
@@ -416,7 +428,7 @@
           </p>
         </div>
 
-        <p id="schedule-review-status"><strong>Schedule review status:</strong> An institutional review date has not been confirmed. <a href="contact.html">Contact RDC to confirm schedule details before attending.</a></p>
+        <p id="schedule-review-status"><strong>Tentative dates can change.</strong> <a href="contact.html">Confirm the date, time, and venue with the RDC Secretariat before making plans.</a></p>
           <!-- Filter Bar & Real-Time Search directly atop the Table -->
         <div class="calendar-topbar" style="margin-bottom: 1.5rem;">
           <div class="calendar-filters">
@@ -445,6 +457,7 @@
                 <th style="width: 260px;">Venue &amp; Resource Lead</th>
               </tr>
             </thead>
+            <tbody id="calendarScheduledRows"></tbody>
             <tbody>
               <!-- Row: PSQ Coordination & Coaching -->
               <tr class="calendar-row" data-category="stats mcnp isap" data-event-id="101">
@@ -1136,7 +1149,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.min.js?v=961eed55" defer></script>
+  <script src="js/main.min.js?v=280d5371" defer></script>
   <script src="js/calendar-counts.js" defer></script>
   <script>
     // Link handler for clicking articles/news from inspector on this standalone landing page

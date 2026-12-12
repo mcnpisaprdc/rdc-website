@@ -2475,6 +2475,7 @@ window.searchCalendar = function(query) {
 };
 
 // --- Interactive Monthly Date Calendar & Event Inspector ---
+// Add status: 'confirmed' only after the RDC confirms the scheduled dates.
 window.trainingCalendarEvents = [
   {
     id: 132,
@@ -2978,6 +2979,7 @@ window.pastCalendarEvents = [
     "isPastEvent": true
   },
   {
+    "status": "archived",
     "id": 119,
     "dates": [
       "2026-11-09"
@@ -3548,6 +3550,7 @@ window.pastCalendarEvents = [
     "isPastEvent": true
   },
   {
+    "status": "archived",
     "id": 116,
     "dates": [
       "2026-11-04"
@@ -3582,6 +3585,73 @@ window.pastCalendarEvents = [
     "isPastEvent": true
   }
 ];
+
+function calendarEventStatusBadge(event) {
+  if (event.isPastEvent) {
+    return event.status === 'archived'
+      ? '<span class="cal-pill cal-pill-past cal-pill-archived">Archived Schedule</span>'
+      : '<span class="cal-pill cal-pill-past">Completed Event</span>';
+  }
+  return event.status === 'confirmed'
+    ? '<span class="cal-pill cal-pill-mcnp cal-pill-confirmed">Confirmed</span>'
+    : '<span class="cal-pill cal-pill-unified cal-pill-tentative">Tentative</span>';
+}
+
+function initCalendarSchedule() {
+  const summary = document.getElementById('nextConfirmedEvent');
+  const detailsButton = document.getElementById('nextConfirmedEventDetails');
+  const scheduledRows = document.getElementById('calendarScheduledRows');
+  if (!summary || !detailsButton || !scheduledRows) return;
+
+  const scheduled = window.trainingCalendarEvents.filter(event => !event.isPastEvent);
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Manila', dateStyle: 'short' }).format(new Date());
+  const next = scheduled
+    .filter(event => event.status === 'confirmed')
+    .flatMap(event => event.dates.map(date => ({ event, date })))
+    .filter(entry => entry.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+
+  if (next) {
+    summary.textContent = next.event.title + ' (' + next.event.displayDate + ')';
+    detailsButton.hidden = false;
+    detailsButton.addEventListener('click', () => window.jumpToCalendarDate(next.date));
+  }
+
+  scheduled.forEach(event => {
+    const existingRow = document.querySelector(`.calendar-row[data-event-id="${event.id}"]`);
+    if (existingRow) {
+      existingRow.querySelector('.cal-title-cell').insertAdjacentHTML('afterbegin', calendarEventStatusBadge(event));
+      return;
+    }
+
+    const row = scheduledRows.insertRow();
+    row.className = 'calendar-row';
+    row.dataset.eventId = event.id;
+    row.dataset.category = event.category || '';
+
+    const dateCell = row.insertCell();
+    dateCell.className = 'cal-date-cell';
+    dateCell.textContent = event.displayDate;
+
+    const titleCell = row.insertCell();
+    titleCell.className = 'cal-title-cell';
+    titleCell.insertAdjacentHTML('afterbegin', calendarEventStatusBadge(event));
+    const title = document.createElement('h4');
+    title.textContent = event.title;
+    const description = document.createElement('div');
+    description.className = 'cal-title-desc';
+    description.textContent = event.desc;
+    titleCell.append(title, description);
+
+    const participantsCell = row.insertCell();
+    participantsCell.className = 'cal-participants-cell';
+    participantsCell.textContent = event.participants || 'To be confirmed';
+
+    const venueCell = row.insertCell();
+    venueCell.className = 'cal-venue-cell';
+    venueCell.textContent = [event.venue, event.lead].filter(Boolean).join(' / ') || 'Venue and lead: To be confirmed';
+  });
+}
 
 window.getAllCalendarEvents = function() {
   const roadmapEvents = window.trainingCalendarEvents || [];
@@ -3662,6 +3732,9 @@ window.renderInteractiveCalendar = function(year, month) {
     }
 
     let cellHTML = `<span class="day-number">${day}</span>`;
+    if (grid.hasAttribute('data-schedule-status') && matchingEvents.some(event => !event.isPastEvent && event.status !== 'confirmed')) {
+      cellHTML += '<span class="calendar-tentative-marker">Tentative</span>';
+    }
     if (hasEvent) {
       if (matchingEvents.length === 1) {
         cellHTML += `<span class="day-event-tag" title="${matchingEvents[0].title}">${matchingEvents[0].shortTag}</span>`;
@@ -3729,11 +3802,7 @@ window.selectCalendarDate = function(dateStr, directMatchingEvents) {
   if (matchingEvents.length === 1) {
     const event = matchingEvents[0];
     if (badgeWrap) {
-      if (event.isPastEvent) {
-        badgeWrap.innerHTML = `<span class="cal-pill cal-pill-past">Completed Event</span> <span class="cal-pill ${event.pillClass || 'cal-pill-past'}">${event.pillText}</span>`;
-      } else {
-        badgeWrap.innerHTML = `<span class="cal-pill ${event.pillClass}">${event.pillText}</span>`;
-      }
+      badgeWrap.innerHTML = `${calendarEventStatusBadge(event)} <span class="cal-pill ${event.pillClass || 'cal-pill-past'}">${event.pillText}</span>`;
     }
 
     let actionsHTML = '';
@@ -3783,7 +3852,7 @@ window.selectCalendarDate = function(dateStr, directMatchingEvents) {
       itemsHTML += `
         <div class="inspector-multi-event-item">
           <div style="display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap;">
-            ${ev.isPastEvent ? '<span class="cal-pill cal-pill-past">Completed Event</span>' : '<span class="cal-pill cal-pill-mcnp">Scheduled Event</span>'}
+            ${calendarEventStatusBadge(ev)}
             <span class="cal-pill ${ev.pillClass || 'cal-pill-past'}">${ev.pillText}</span>
           </div>
           ${ev.img ? `<img src="${ev.img}" class="inspector-event-thumb" alt="${ev.title}" style="height: 100px;" loading="lazy">` : ''}
@@ -3949,6 +4018,7 @@ window.selectFirstEventOrDayInMonth = function(year, month) {
 function initInteractiveCalendar() {
   const calGrid = document.getElementById('calDaysGrid');
   if (calGrid) {
+    initCalendarSchedule();
     const { year, month, selectedDate } = window.interactiveCalState;
     window.renderInteractiveCalendar(year, month);
     window.selectCalendarDate(selectedDate);
