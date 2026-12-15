@@ -313,23 +313,3 @@
     // Initial count calculation
     updateFilterCounts();
   })();
-  
-    function filterTheses(type, btn) {
-      var btns = btn.parentNode.querySelectorAll('button');
-      btns.forEach(function(b) {
-        b.className = 'btn btn-sm btn-outline-white';
-        b.style.color = '#475569';
-        b.style.borderColor = '#cbd5e1';
-      });
-      btn.className = 'btn btn-sm btn-mcnp';
-      btn.style.color = '#ffffff';
-
-      var cards = document.querySelectorAll('.thesis-card');
-      cards.forEach(function(c) {
-        if (type === 'all' || c.getAttribute('data-inst') === type) {
-          c.style.display = 'flex';
-        } else {
-          c.style.display = 'none';
-        }
-      });
-    }
