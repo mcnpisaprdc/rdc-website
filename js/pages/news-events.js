@@ -1662,7 +1662,26 @@
       });
     }
 
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const photoLink = e.target.closest('[data-photo-gallery] a[href]');
+      if (!photoLink || !window.openLightbox) return;
+
+      const gallery = photoLink.closest('[data-photo-gallery]');
+      const photoLinks = Array.from(gallery.querySelectorAll('a[href]'))
+        .filter(function (link) { return link.querySelector('img'); });
+      const photoIndex = photoLinks.indexOf(photoLink);
+      if (photoIndex < 0) return;
+
+      const photos = photoLinks.map(function (link) {
+        return { src: link.href, alt: link.querySelector('img').alt };
+      });
+      e.preventDefault();
+      window.openLightbox(photos, photoIndex);
+    });
+
     document.addEventListener('keydown', function (e) {
+      if (document.querySelector('.rdc-lightbox-overlay.active')) return;
       if (e.key === 'Escape') {
         if (overlay && overlay.classList.contains('open')) closeModal();
         if (articleOverlay && articleOverlay.classList.contains('open')) closeArticleModal();
