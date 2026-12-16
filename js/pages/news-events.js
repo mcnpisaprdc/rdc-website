@@ -397,7 +397,7 @@
     var ARTICLES_METADATA = {
       "article-bs-nursing-proposal-defense-dec14-2026": {
         "breadcrumb": "News &amp; Events &gt; Research &amp; Colloquiums &gt; BS Nursing Proposal Defense · December 14, 2026",
-        "badge": "OFFICIAL RDC WEBSITE NEWS ARTICLE",
+        "badge": "OFFICIAL ARTICLE",
         "topic": "Research &amp; Colloquiums · Academic Research · MCNP–ISAP",
         "date": "December 14, 2026",
         "readTime": "2 min read",
