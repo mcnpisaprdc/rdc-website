@@ -12,8 +12,8 @@ window.RDC_CONTENT = [
       4
     ],
     "url": "news-events.html#article-bs-nursing-proposal-defense-dec14-2026",
-    "image": "upload/bs-nursing-proposal-defense-dec14-2026/documentation-08.webp",
-    "imageAlt": "MCNP nursing students at the lectern and beside their proposal slide during the defense",
+    "image": "upload/bs-nursing-proposal-defense-dec14-2026/documentation-02.webp",
+    "imageAlt": "Four MCNP nursing students posing beside their research proposal slide",
     "imageFit": "contain"
   },
   {
